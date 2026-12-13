@@ -1,48 +1,48 @@
-## Obiettivo
+# Medicina del Lavoro: inserimento testi dal PDF del cliente
 
-Arricchire il profilo della Dott.ssa Lucia Paolacci unendo le informazioni esistenti, il nuovo testo fornito e i contenuti rilevanti della scheda PDF.
+## Analisi: dove va ogni parte del PDF
 
-## Modifiche a `src/data/doctors.ts` (entry `lucia-paolacci`)
+Il PDF riguarda solo la Medicina del Lavoro. I testi vanno in **due punti**:
 
-**`role`**: `"Medico Chirurgo – Specialista in Geriatria"`
+1. **Pagina dedicata** `/servizi/medicina-del-lavoro`: qui va tutto il testo completo, sostituendo quello attuale.
+2. **Sezione in home** "Medicina del lavoro e sorveglianza sanitaria": qui va una sintesi breve con lo stesso messaggio, che porta alla pagina dedicata.
 
-**`formation`** (sintesi card):
-> Specialista in Geriatria (Università di Perugia). Esperienza in demenze (Alzheimer, Parkinson, declino cognitivo) e gestione delle patologie croniche dell'anziano.
+| Parte del PDF | Dove va |
+|---|---|
+| Cos'è la Medicina del Lavoro | Pagina dedicata, apertura (sostituisce il testo attuale) |
+| Perché affidarsi a noi | Pagina dedicata, testo nuovo al posto di quello attuale |
+| I vantaggi (6 blocchi) | Pagina dedicata, **NUOVA sezione** a blocchi |
+| Elenco zone della Toscana | **NUOVO**, dentro "Copertura nazionale" |
+| Cosa facciamo: Medico Competente | Pagina dedicata (aggiornato con DVR, sopralluoghi, art. 25) |
+| Elenco esami (9 voci) | Pagina dedicata, elenco puntato (si aggiungono ECG, Visiotest, stress lavoro-correlato, sopralluoghi, incontri RSPP/RLS) |
+| Modalità di erogazione | Pagina dedicata, stessa sezione con il testo nuovo |
+| 4 domande frequenti | Colonna FAQ della pagina, testo del cliente |
+| Ulteriori servizi (Rinnovo patenti, Medicina legale) | **NUOVO** riquadro finale con link alle due pagine già esistenti |
 
-**`treatments`** (aree, mostrate in card e dettaglio):
-- Visita geriatrica per disturbi della memoria
-- Disturbi del tono dell'umore e del comportamento
-- Disturbi dell'andatura, cadute e fratture
-- Check-up geriatrico per invecchiamento attivo
-- Valutazione autosufficienza e disabilità
-- Visite domiciliari per pazienti fragili
+## Cosa va aggiunto di nuovo (da confermare)
 
-**`location`**: `"Sede Grosseto – Via Adriatica 7"`
+1. **Sezione "I vantaggi del nostro servizio"**: 6 blocchi (Flessibilità, Copertura nazionale, Più regioni, Unico referente, Formazione completa, Conformità).
+2. **Riquadro "Copertura in Toscana"**: le 12 zone (Firenze Sud/Centro/Nord, Prato, Siena, Poggibonsi, Arezzo, Grosseto, Orbetello, Follonica, Piombino, Livorno, Isola d'Elba, Isola del Giglio).
+3. **Formazione** (Primo Soccorso, uso del defibrillatore, monitoraggio ambientale): oggi non c'è da nessuna parte nel sito. Va nei vantaggi e anche tra i punti della home.
+4. **Riquadro "Ulteriori servizi"** in fondo alla pagina, con link a Rinnovo Patente e a Medicina Legale.
+5. **Giudizi di idoneità**: la risposta sulla non idoneità diventa un elenco con 4 voci (piena, parziale, inidoneità temporanea, inidoneità permanente).
 
-**`contact`**: `"339 309 8337"` (numero diretto fornito nel PDF)
+## Cosa viene tolto
 
-**`longBio`** (testo esteso, integra messaggio utente + contesto PDF + esperienza accademica già presente):
-> Medico Chirurgo specialista in Geriatria, formata presso l'Università degli Studi di Perugia, la Dott.ssa Lucia Paolacci si occupa da anni della diagnosi e cura delle patologie dell'età avanzata, con particolare esperienza nelle demenze (Alzheimer, Parkinson e altre forme di declino cognitivo) e nella gestione delle malattie croniche tipiche dell'anziano.
->
-> Svolge attività clinica a Grosseto presso Studi Medici Toscana (Via Adriatica 7), offrendo visite ambulatoriali, valutazioni multidimensionali geriatriche, test neuropsicologici e visite a domicilio per pazienti con ridotta autonomia.
->
-> La sua pratica clinica è arricchita da una solida vocazione accademica: tra il 2014 e il 2020 ha svolto attività di ricerca presso il Dipartimento di Medicina dell'Università di Perugia, con studi sui biomarcatori per la diagnosi precoce dell'Alzheimer, sul declino cognitivo legato all'età, sulla depressione geriatrica (scala GDS-15), sul burden anticolinergico e sulla relazione tra parametri ematici e patologie vascolari.
->
-> Partecipa attivamente a progetti di ricerca sull'invecchiamento cerebrale e lo stress ossidativo nella malattia di Alzheimer, ed è coinvolta in incontri divulgativi e giornate di sensibilizzazione dedicate alla memoria e alle demenze, in collaborazione con strutture residenziali e reti dedicate ai pazienti fragili.
+- Le 2 domande frequenti che non sono nel PDF ("Gestite aziende con più sedi?" e "Quali esami sono inclusi?"). Il loro contenuto resta, perché è già presente nei vantaggi e nell'elenco esami.
+- La frase "Non è solo un adempimento normativo…", che non è nel PDF.
 
-## Modifica a `src/pages/DoctorDetail.tsx`
+## Collegamenti
 
-Aggiungere una sezione opzionale "FAQ / Approccio" che si renderizza solo se il dottore ha un campo `faq` definito. Per la Dott.ssa Paolacci popolare quattro voci dal PDF:
+- Home → "Richiedi informazioni" → pagina Medicina del Lavoro (c'è già)
+- Pagina → Ulteriori servizi → Rinnovo Patente / Medicina Legale (nuovo)
+- Pagina → WhatsApp / Email (ci sono già)
+- Menu e piè di pagina: nessuna modifica
 
-- **Chi è il Geriatra?** — Medico specializzato nella cura del soggetto anziano.
-- **Cosa fa?** — Valutazione a 360° dell'anziano: individua le problematiche e le corregge per garantire la migliore autonomia e qualità di vita per il paziente e i familiari.
-- **Quando rivolgersi?** — Problemi di memoria, depressione del tono dell'umore, disturbi del sonno, problemi di deambulazione, cadute, valutazione autonomia, check-up per invecchiamento attivo.
-- **Come si svolge la visita?** — Valutazione del paziente (anche con familiari), revisione documentazione e terapia, test diagnostici, coordinamento con il Medico di Medicina Generale in un percorso condiviso.
+## Correzioni ai refusi del PDF
+"catenza" diventa "cadenza", "lavoraotre" diventa "lavoratore", "affiancamente" diventa "affiancamento", "aziendae" diventa "azienda e", "Sopraluoghi" diventa "Sopralluoghi". Si tolgono anche gli spazi prima delle virgole.
 
-Implementazione: aggiungere campo opzionale `faq?: { q: string; a: string }[]` all'interfaccia `Doctor`, popolarlo per Paolacci, e in `DoctorDetail.tsx` renderizzare un blocco con titolo "Domande Frequenti" e una lista di `<details>` o card sotto la sezione "Aree di Intervento", con lo stile esistente (border `natural-border`, sfondo bianco, rounded-2xl).
-
-## Note
-
-- L'email `paolaccilucia@gmail.com` viene omessa per coerenza con gli altri profili che usano numero o l'email centrale.
-- Il numero di telefono diretto sostituisce l'email generica, perché il PDF lo indica come canale ufficiale per appuntamenti.
-- Il ritratto del PDF non viene importato: l'immagine attuale (Unsplash) viene mantenuta salvo richiesta diversa.
+## Dettagli tecnici
+- `src/data/services.ts`: riscrivo `longDescription`, `faq` (4 voci, risposte con elenchi) e `details` per `medicina-del-lavoro`.
+- `src/pages/MedicinaDelLavoroPage.tsx`: aggiungo i blocchi "Vantaggi" (griglia di 2 colonne, con icone lucide), "Zone Toscana" (lista compatta) e "Ulteriori servizi". Le risposte FAQ vengono mostrate con `renderMarkdown`, così gli elenchi si vedono correttamente. Anche il FAQ JSON-LD usa testo semplice.
+- `src/components/OccupationalMedicine.tsx`: aggiorno il paragrafo introduttivo e i 6 punti in linea con il PDF, aggiungendo la Formazione.
