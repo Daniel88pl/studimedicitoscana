@@ -119,7 +119,7 @@ export function buildFaqJsonLd(faq: FaqLike[]) {
       name: item.question ?? item.q ?? '',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.answer ?? item.a ?? '',
+        text: (item.answer ?? item.a ?? '').replace(/\*\*/g, '').replace(/^- /gm, ''),
       },
     })),
   };

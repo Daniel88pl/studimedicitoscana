@@ -24,17 +24,17 @@ export default function OccupationalMedicine() {
               Tutela dei lavoratori, rispetto delle norme, meno pensieri per l’impresa.
             </p>
             <p className="text-md text-natural-muted mb-8 leading-relaxed">
-              Gestire internamente medicina del lavoro e sicurezza significa occuparsi di norme in continua evoluzione, protocolli sanitari, scadenze e documentazione: un impegno sempre più gravoso per le aziende. Studi Medici Toscana si propone come partner unico, assumendosi l’onere di organizzare e seguire l’intero percorso.
+              La Medicina del Lavoro previene, diagnostica e gestisce le patologie legate all’attività lavorativa tramite il Medico Competente. Studi Medici Toscana si occupa in forma globale della Sorveglianza Sanitaria Aziendale obbligatoria per legge, sollevando l’azienda da ogni complicazione operativa e normativa.
             </p>
 
             <ul className="space-y-4 mb-10">
               {[
-                'Nomina e supporto del Medico Competente iscritti nel ministero.',
-                'Definizione e aggiornamento del protocollo sanitario aziendale.',
-                'Visite mediche preventive e periodiche per l’idoneità al lavoro.',
-                'Esami del sangue e accertamenti strumentali previsti dal protocollo.',
-                'Visite e accertamenti nei nostri ambulatori o in azienda.',
-                'Piena conformità al D.Lgs. 81/2008 e alle linee guida regionali.'
+                'Medico Competente iscritto nelle liste ministeriali e Protocollo Sanitario su misura.',
+                'Visite preventive e periodiche per l’idoneità alla mansione.',
+                'Esami ematici, audiometria, spirometria, visiotest, ECG e drug test.',
+                'Visite in azienda o nei nostri ambulatori, con copertura nazionale.',
+                'Formazione: Primo Soccorso, uso del defibrillatore, monitoraggio ambientale.',
+                'Un unico referente e piena conformità al D.Lgs. 81/2008.'
               ].map((item, index) => (
                 <li key={index} className="flex items-start gap-3">
                   <CheckCircle2 className="text-natural-accent shrink-0 mt-0.5" size={20} />

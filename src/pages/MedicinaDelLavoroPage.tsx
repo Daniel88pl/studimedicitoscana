@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ChevronRight, HelpCircle, MessageCircle, Mail } from 'lucide-react';
+import { ArrowLeft, ChevronRight, HelpCircle, MessageCircle, Mail, Building2, MapPinned, Network, UserCheck, GraduationCap, ShieldCheck, Car, Scale } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSEO } from '../hooks/useSEO';
 import { CONTACT } from '../config/contact';
@@ -80,6 +80,22 @@ function renderMarkdown(text: string): React.ReactNode[] {
   flushList();
   return result;
 }
+
+const VANTAGGI = [
+  { icon: Building2, title: 'Flessibilità e comodità', text: "Le visite mediche vengono effettuate sia nella sede aziendale, senza interrompere l'attività lavorativa dei dipendenti, sia nei nostri ambulatori, dislocati su gran parte del territorio nazionale." },
+  { icon: MapPinned, title: 'Copertura su tutto il territorio nazionale', text: "Collaboriamo stabilmente con una rete di Medici del Lavoro e laboratori di analisi specializzati, che operano in sinergia per verificare l'idoneità alla mansione specifica dei dipendenti ed esprimere il relativo giudizio per ciascun lavoratore." },
+  { icon: Network, title: 'Gestione sedi su più regioni', text: "Per le aziende con sedi in più regioni viene nominato un Medico Competente Coordinatore, affiancato da Medici Competenti Coordinati che operano nelle varie zone con criteri omogenei, garantendo l'uniformità dei Protocolli Sanitari tra le diverse sedi o unità produttive." },
+  { icon: UserCheck, title: 'Un unico referente', text: "Un solo interlocutore gestisce l'intera medicina del lavoro: scadenze, esami, visite, fino al rilascio del giudizio finale. Meno dispersioni di tempo, più produttività aziendale." },
+  { icon: GraduationCap, title: 'Formazione completa', text: "Corsi di Primo Soccorso e uso del defibrillatore con medici specializzati, fino alla collaborazione con laboratori di analisi ambientali per il monitoraggio degli agenti chimici, fisici e biologici nei luoghi di lavoro. Il tutto regolarmente certificato." },
+  { icon: ShieldCheck, title: 'Soluzioni su misura e conformità', text: "Offriamo soluzioni per qualsiasi criticità specifica, dalla valutazione della singola mansione alle esigenze del singolo dipendente, in piena conformità con le attuali linee guida regionali." },
+];
+
+const ZONE_TOSCANA = ['Firenze Sud', 'Firenze Centro', 'Firenze Nord', 'Prato', 'Siena', 'Poggibonsi', 'Arezzo', 'Grosseto', 'Orbetello', 'Follonica', 'Piombino', 'Livorno', "Isola d'Elba", 'Isola del Giglio'];
+
+const ALTRI_SERVIZI = [
+  { icon: Car, title: 'Rinnovo patenti e porto d\'armi', to: '/servizi/patente-porto-armi', text: "Gestiamo tutte le pratiche per il rinnovo delle patenti (auto e nautiche) e del porto d'armi, con un medico in sede, in tempi brevi e con la massima disponibilità." },
+  { icon: Scale, title: 'Medicina legale', to: '/servizi/medicina-legale', text: "Specialisti in Medicina Legale per perizie di parte in ambito di responsabilità civile, infortunistica privata, responsabilità professionale medica, infortuni INAIL e malattie professionali." },
+];
 
 // ─────────────────────────────────────────────
 export default function MedicinaDelLavoroPage() {
@@ -162,7 +178,7 @@ export default function MedicinaDelLavoroPage() {
                   {service.faq.map((faq, i) => (
                     <div key={i} className="bg-white p-6 rounded-2xl border border-natural-border">
                       <h3 className="font-bold text-natural-text mb-2 text-sm">{faq.question}</h3>
-                      <p className="text-sm text-natural-muted leading-relaxed">{faq.answer}</p>
+                      <div className="text-sm text-natural-muted leading-relaxed space-y-2 [&_p]:text-sm [&_li]:text-sm [&_p]:text-natural-muted [&_li]:text-natural-muted">{renderMarkdown(faq.answer)}</div>
                     </div>
                   ))}
                 </div>
@@ -196,6 +212,51 @@ export default function MedicinaDelLavoroPage() {
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <h2 className="text-3xl lg:text-4xl font-serif text-natural-text mb-8">I vantaggi del nostro servizio</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {VANTAGGI.map(({ icon: VIcon, title, text }) => (
+            <div key={title} className="bg-white p-7 rounded-[24px] border border-natural-card-border">
+              <div className="flex items-center gap-3 mb-3">
+                <VIcon className="text-natural-accent shrink-0" size={22} />
+                <h3 className="text-lg font-bold text-natural-text">{title}</h3>
+              </div>
+              <p className="text-base text-natural-muted leading-relaxed">{text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 bg-white p-7 rounded-[24px] border border-natural-card-border">
+          <h3 className="text-xl font-serif text-natural-text mb-2">Copertura in Toscana</h3>
+          <p className="text-base text-natural-muted leading-relaxed mb-5">
+            La sorveglianza sanitaria in Toscana è gestita da uno o più Medici Competenti con ambiti territoriali definiti per provincia:
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {ZONE_TOSCANA.map((z) => (
+              <li key={z} className="px-4 py-2 rounded-full bg-natural-bg border border-natural-border text-sm font-medium text-natural-text">{z}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <h2 className="text-3xl lg:text-4xl font-serif text-natural-text mb-8">Ulteriori servizi offerti da Studi Medici Toscana</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {ALTRI_SERVIZI.map(({ icon: AIcon, title, text, to }) => (
+            <Link key={to} to={to} className="group bg-white p-7 rounded-[24px] border border-natural-card-border hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-3 mb-3">
+                <AIcon className="text-natural-accent shrink-0" size={22} />
+                <h3 className="text-lg font-bold text-natural-text">{title}</h3>
+              </div>
+              <p className="text-base text-natural-muted leading-relaxed mb-4">{text}</p>
+              <span className="inline-flex items-center text-sm font-bold text-natural-accent">
+                Scopri di più <ChevronRight size={16} className="ml-1" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
