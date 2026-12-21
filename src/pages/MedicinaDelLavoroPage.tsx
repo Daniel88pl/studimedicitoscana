@@ -6,7 +6,6 @@ import { useSEO } from '../hooks/useSEO';
 import { CONTACT } from '../config/contact';
 import { medicinaDelLavoro } from '../data/medicinaDelLavoro';
 import Contact from '../components/Contact';
-import RelatedServices from '../components/RelatedServices';
 import { buildServiceJsonLd, buildFaqJsonLd, SITE_URL } from '../lib/structuredData';
 
 // ─── Dati della pagina ───────────────────────
@@ -151,7 +150,6 @@ export default function MedicinaDelLavoroPage() {
               </ul>
             </div>
 
-            <RelatedServices excludeId="medicina-del-lavoro" />
           </motion.div>
 
           {/* ── Colonna destra – FAQ + CTA ── */}
