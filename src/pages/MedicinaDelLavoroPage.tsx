@@ -4,13 +4,13 @@ import { ArrowLeft, ChevronRight, HelpCircle, MessageCircle, Mail, Building2, Ma
 import { motion } from 'framer-motion';
 import { useSEO } from '../hooks/useSEO';
 import { CONTACT } from '../config/contact';
-import { services } from '../data/services';
+import { medicinaDelLavoro } from '../data/medicinaDelLavoro';
 import Contact from '../components/Contact';
 import RelatedServices from '../components/RelatedServices';
 import { buildServiceJsonLd, buildFaqJsonLd, SITE_URL } from '../lib/structuredData';
 
-// ─── Dati del servizio ───────────────────────
-const service = services.find((s) => s.id === 'medicina-del-lavoro')!;
+// ─── Dati della pagina ───────────────────────
+const service = medicinaDelLavoro;
 const Icon = service.icon;
 
 // ─── Markdown renderer (stesso di ServiceDetail) ─────────────────
@@ -104,11 +104,9 @@ export default function MedicinaDelLavoroPage() {
     title: 'Medicina del Lavoro e Sorveglianza Sanitaria per Aziende',
     description:
       'Gestiamo ogni aspetto della sorveglianza sanitaria aziendale: nomina del Medico Competente, visite periodiche, accertamenti e piena conformità al D.Lgs. 81/2008. Visite in azienda o in ambulatorio, copertura nazionale.',
-    // FIX: la route registrata in App.tsx è /servizi/medicina-del-lavoro, non /medicina-del-lavoro.
-    // La canonical precedente puntava a un URL che non esiste (mismatch route/canonical).
-    canonical: `${SITE_URL}/servizi/medicina-del-lavoro`,
+    canonical: `${SITE_URL}/medicina-del-lavoro`,
     jsonLd: [
-      buildServiceJsonLd(service, 'medicina-del-lavoro'),
+      buildServiceJsonLd(service, 'medicina-del-lavoro', `${SITE_URL}/medicina-del-lavoro`),
       ...(service.faq && service.faq.length > 0 ? [buildFaqJsonLd(service.faq)] : []),
     ],
   });
@@ -121,11 +119,11 @@ export default function MedicinaDelLavoroPage() {
     <main className="bg-natural-bg">
       <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <Link
-          to="/#servizi"
+          to="/"
           className="inline-flex items-center text-sm font-bold uppercase tracking-widest text-natural-muted hover:text-natural-accent transition-colors mb-8"
         >
           <ArrowLeft size={16} className="mr-2" />
-          Torna ai servizi
+          Torna alla home
         </Link>
 
         <div className="grid lg:grid-cols-2 gap-16 items-start">

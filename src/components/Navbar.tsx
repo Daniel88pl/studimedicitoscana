@@ -18,7 +18,6 @@ const NAV_LINKS = [
 const SERVICE_NAV_LABELS: Record<string, string> = {
   'servizi-ambulatorio': 'Servizi ambulatoriali',
   'equipe-pediatrica': 'Equipe pediatrica',
-  'medicina-del-lavoro': 'Medicina del lavoro',
   'medicina-legale': 'Medicina legale',
   'patente-porto-armi': "Rinnovo patente e porto d'armi",
   'servizio-domicilio': 'Servizio a domicilio',
@@ -50,7 +49,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="fixed w-full z-50 bg-natural-bg/80 backdrop-blur-md border-b border-natural-border">
+    <nav aria-label="Navigazione principale" className="fixed w-full z-50 bg-natural-bg/80 backdrop-blur-md border-b border-natural-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-28 items-center">
           {/* Logo */}
@@ -102,6 +101,17 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
+            <NavLink
+              to="/medicina-del-lavoro"
+              className={({ isActive }) =>
+                `text-xs uppercase tracking-widest font-semibold transition-colors ${
+                  isActive ? 'text-natural-accent' : 'text-natural-muted hover:text-natural-accent'
+                }`
+              }
+            >
+              Medicina del Lavoro
+            </NavLink>
+
             {NAV_LINKS.map(link =>
               link.isRoute ? (
                 <NavLink
@@ -144,7 +154,12 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-natural-text p-2">
+            <button
+              type="button"
+              aria-label={isOpen ? 'Chiudi menu' : 'Apri menu'}
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-natural-text p-2"
+            >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -184,6 +199,14 @@ export default function Navbar() {
               </div>
             )}
           </div>
+
+          <Link
+            to="/medicina-del-lavoro"
+            onClick={() => setIsOpen(false)}
+            className="block text-lg font-medium text-natural-text/70 py-2 hover:text-natural-accent transition-colors"
+          >
+            Medicina del Lavoro
+          </Link>
 
           {NAV_LINKS.map(link =>
             link.isRoute ? (

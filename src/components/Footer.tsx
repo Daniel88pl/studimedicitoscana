@@ -6,10 +6,10 @@ const SERVICES = [
   { label: 'Servizio a domicilio', href: '/servizi/servizio-domicilio' },
   { label: "Rinnovo patente e porto d'armi", href: '/servizi/patente-porto-armi' },
   { label: 'Medicina legale', href: '/servizi/medicina-legale' },
-  { label: 'Medicina del lavoro', href: '/servizi/medicina-del-lavoro' },
 ];
 
 const LINKS = [
+  { label: 'Medicina del lavoro', href: '/medicina-del-lavoro', isRoute: true },
   { label: 'Chi siamo', href: '/#chi-siamo' },
   { label: 'I nostri specialisti', href: '/#specialisti' },
   { label: 'Succursale Grosseto', href: '/grosseto', isRoute: true },

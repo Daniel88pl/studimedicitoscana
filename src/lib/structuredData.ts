@@ -89,14 +89,14 @@ interface ServiceLike {
   description: string;
 }
 
-/** Schema.org Service per le pagine /servizi/:id e /servizi/medicina-del-lavoro */
-export function buildServiceJsonLd(service: ServiceLike, slug: string) {
+/** Schema.org Service per le pagine dei servizi e per Medicina del Lavoro. */
+export function buildServiceJsonLd(service: ServiceLike, slug: string, pageUrl?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.title,
     description: service.description,
-    url: `${SITE_URL}/servizi/${slug}`,
+    url: pageUrl ?? `${SITE_URL}/servizi/${slug}`,
     areaServed: ['Pisa', 'Grosseto'],
     provider: { '@type': 'MedicalOrganization', name: BRAND, url: SITE_URL },
   };

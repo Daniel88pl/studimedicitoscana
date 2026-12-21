@@ -15,7 +15,7 @@ const ROUTES = [
   "/cookie",
   "/termini",
   "/note-legali",
-  "/servizi/medicina-del-lavoro",
+  "/medicina-del-lavoro",
   "/servizi/servizi-ambulatorio",
   "/servizi/equipe-pediatrica",
   "/servizi/medicina-legale",

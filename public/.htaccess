@@ -8,6 +8,9 @@
   RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
   RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L]
 
+  # Medicina del Lavoro e' una pagina autonoma, fuori dall'area Servizi
+  RewriteRule ^servizi/medicina-del-lavoro/?$ /medicina-del-lavoro [R=301,L]
+
   # Fallback SPA: solo se non e' file/cartella esistente -> index.html
   # (cosi' i file prerenderizzati nelle sottocartelle, es. /servizi/medicina-legale/index.html,
   # vengono serviti direttamente come pagina statica, senza passare dal bundle JS)
