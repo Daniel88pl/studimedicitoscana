@@ -104,8 +104,6 @@ export default function ServiceDetail() {
 
   if (!service) return <Navigate to="/" replace />;
 
-  const Icon = service.icon;
-
   return (
     <main className="bg-natural-bg">
       <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -120,9 +118,6 @@ export default function ServiceDetail() {
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left column – content */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-8 ${service.color}`}>
-              <Icon size={32} />
-            </div>
             <h1 className="text-4xl lg:text-5xl font-serif text-natural-text mb-6">{service.title}</h1>
 
             <div className="mb-8 space-y-3">
@@ -152,7 +147,6 @@ export default function ServiceDetail() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="lg:mt-32"
           >
             {service.faq && service.faq.length > 0 && (
               <div className="mb-12">
