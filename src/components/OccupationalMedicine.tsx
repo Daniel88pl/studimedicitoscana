@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Briefcase, CheckCircle2, ChevronRight, Users } from 'lucide-react';
+import { CheckCircle2, ChevronRight } from 'lucide-react';
 import medicinaLavoroImg from '@/assets/medicina-del-lavoro.png';
 import { Link } from 'react-router-dom';
 
@@ -13,9 +13,6 @@ export default function OccupationalMedicine() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="w-12 h-12 bg-natural-accent/10 rounded-2xl flex items-center justify-center text-natural-accent mb-6">
-              <Briefcase size={24} />
-            </div>
             <h2 className="text-4xl lg:text-5xl font-serif text-natural-text mb-4 leading-tight">
               Medicina del lavoro e <br />
               <span className="italic text-natural-accent">sorveglianza sanitaria</span> per la tua azienda
@@ -64,7 +61,7 @@ export default function OccupationalMedicine() {
               />
             </div>
             
-            <div className="absolute -top-6 -right-6 w-32 h-32 bg-natural-accent/5 rounded-full -z-0"></div>
+            <div className="absolute -top-6 right-0 sm:-right-6 w-32 h-32 bg-natural-accent/5 rounded-full -z-0"></div>
           </motion.div>
         </div>
       </div>
