@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { needsAnswer, onConsentChange, saveChoices, type Purpose } from "@/lib/consent";
-import { OPEN_COOKIE_PREFERENCES_EVENT } from "@/lib/cookiePreferences";
-import CookiePreferencesDialog from "./CookiePreferencesDialog";
+import { OPEN_COOKIE_PREFERENCES_EVENT } from "@/lib/privacyChoices";
+import CookiePreferencesDialog from "./PrivacyChoicesDialog";
 
 const PURPOSES: Purpose[] = ["analytics", "advertising"];
 

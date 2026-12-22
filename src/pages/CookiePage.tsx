@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LegalPage from './LegalPage';
-import { openCookiePreferences } from '@/lib/cookiePreferences';
+import { openCookiePreferences } from '@/lib/privacyChoices';
 
 export default function CookiePage() {
   return (

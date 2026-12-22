@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.png';
-import { openCookiePreferences } from '@/lib/cookiePreferences';
+import { openCookiePreferences } from '@/lib/privacyChoices';
 
 const SERVICES = [
   { label: 'Servizi ambulatoriali', href: '/servizi/servizi-ambulatorio' },

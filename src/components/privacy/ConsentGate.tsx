@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Purpose } from "@/lib/consent";
-import { openCookiePreferences } from "@/lib/cookiePreferences";
+import { openCookiePreferences } from "@/lib/privacyChoices";
 import { useConsent } from "@/hooks/useConsent";
 
 interface ConsentGateProps {
