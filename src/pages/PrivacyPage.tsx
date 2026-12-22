@@ -4,7 +4,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updatedAt="Aprile 2026"
+      updatedAt="Dicembre 2026"
       metaDescription="Informativa sul trattamento dei dati personali e dati sanitari di Studi Medici Toscana, ai sensi del Regolamento UE 2016/679 (GDPR)."
       intro="La presente informativa descrive come Studi Medici Toscana tratta i dati personali e i dati relativi alla salute degli utenti che usufruiscono dei nostri servizi sanitari, navigano sul sito o ci contattano. Il trattamento avviene nel rispetto del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003 e successive modifiche."
       sections={[
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
                 <li><strong>Dati anagrafici e di contatto</strong>: nome, cognome, codice fiscale, indirizzo, telefono, email.</li>
                 <li><strong>Dati relativi alla salute</strong> (categoria particolare ex art. 9 GDPR): anamnesi, referti, diagnosi, prescrizioni, esami diagnostici, certificazioni medico-legali e di idoneità.</li>
                 <li><strong>Dati amministrativi e fiscali</strong>: dati di fatturazione necessari all'erogazione delle prestazioni private.</li>
-                <li><strong>Dati di navigazione</strong>: log tecnici e cookie, secondo quanto descritto nella Cookie Policy.</li>
+                <li><strong>Dati di navigazione</strong>: statistiche di visita che non identificano il visitatore e strumenti tecnici necessari al sito, secondo quanto descritto nella Cookie Policy.</li>
               </ul>
             </>
           ),

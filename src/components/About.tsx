@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import chiSiamoImage from '@/assets/chi-siamo.jpg';
 
 export default function About() {
   return (
@@ -15,10 +16,9 @@ export default function About() {
           >
             <div className="relative z-10 rounded-[40px] overflow-hidden shadow-2xl border border-natural-border aspect-[5/4]">
               <img 
-                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1000&h=800" 
+                src={chiSiamoImage}
                 alt="Our Facility" 
                 className="w-full h-full object-cover grayscale-[10%]"
-                referrerPolicy="no-referrer"
                 loading="lazy"
               />
             </div>

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import CookieBanner from "./components/cookie/CookieBanner";
 import HomePage from "./pages/HomePage";
 import ServiceDetail from "./pages/ServiceDetail";
 import DoctorDetail from "./pages/DoctorDetail";
@@ -41,6 +42,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
+          <CookieBanner />
         </div>
       </BrowserRouter>
     </TooltipProvider>

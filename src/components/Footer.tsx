@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.png';
+import { openCookiePreferences } from '@/lib/cookiePreferences';
 
 const SERVICES = [
   { label: 'Servizi ambulatoriali', href: '/servizi/servizi-ambulatorio' },
@@ -344,6 +345,14 @@ export default function Footer() {
                 {l.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="cursor-pointer border-0 bg-transparent p-0 underline underline-offset-2 transition-colors hover:text-natural-text"
+              style={{ color: 'rgba(31,36,32,0.42)', font: 'inherit', letterSpacing: 'inherit' }}
+            >
+              Gestisci preferenze cookie
+            </button>
           </div>
         </div>
       </div>
