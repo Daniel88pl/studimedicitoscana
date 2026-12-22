@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import LegalPage from './LegalPage';
 import { openCookiePreferences } from '@/lib/cookiePreferences';
 
@@ -25,9 +26,19 @@ export default function CookiePage() {
           body: (
             <>
               <p>
-                Il nostro fornitore di hosting imposta un solo cookie strettamente necessario.
-                Garantisce che ogni pagina che carichi provenga dalla stessa versione del sito.
-                Non contiene informazioni su di te e scade entro 7 giorni.
+                Il fornitore di hosting utilizza il cookie strettamente necessario{' '}
+                <strong>__cf_bm</strong>, gestito da Cloudflare per la sicurezza del sito e il
+                filtraggio del traffico automatizzato. Ha una durata di 30 minuti. Maggiori
+                dettagli sono nella{' '}
+                <a
+                  href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-natural-accent underline"
+                >
+                  documentazione di Cloudflare
+                </a>
+                .
               </p>
               <p>
                 La scelta che esprimi sul banner dei cookie viene salvata nel tuo browser, per
@@ -42,9 +53,8 @@ export default function CookiePage() {
             <>
               <p>
                 Per capire come viene usato il sito utilizziamo le statistiche di visita di
-                Lovable. Questo strumento non usa cookie, non salva nulla sul tuo dispositivo,
-                non conserva gli indirizzi IP e non identifica i visitatori. Lovable raccoglie
-                questi dati per noi.{' '}
+                Lovable, che raccoglie questi dati per noi senza conservare gli indirizzi IP e
+                senza identificare i visitatori.{' '}
                 <a
                   href="https://lovable.dev/privacy"
                   target="_blank"
@@ -55,26 +65,21 @@ export default function CookiePage() {
                 </a>{' '}
                 spiega come li gestisce.
               </p>
-              <p>Su questo sito vengono registrati:</p>
+              <p>Per ogni visita vengono registrate queste statistiche di base:</p>
               <ul className="list-disc pl-6 space-y-1">
                 <li>le pagine visitate e il sito di provenienza;</li>
                 <li>il paese, il browser, il sistema operativo e il tipo di dispositivo;</li>
-                <li>la durata della visita, la velocità di caricamento delle pagine e gli errori;</li>
-                <li>i clic su pulsanti e link.</li>
+                <li>la durata della visita, la velocità di caricamento delle pagine e gli errori.</li>
               </ul>
               <p>
+                Solo dopo che hai accettato la categoria «Analitici» vengono registrati anche i
+                clic su pulsanti e link. Se il tuo browser invia un segnale Global Privacy
+                Control, i clic non vengono registrati anche in caso di precedente accettazione.
+              </p>
+              <p>
                 I dati dettagliati sono conservati per 90 giorni, i riepiloghi giornalieri per
-                un anno.
-              </p>
-              <p>
-                Registriamo i clic solo dopo che hai accettato la categoria «Analitici». Se il
-                tuo browser invia un segnale Global Privacy Control, non li registriamo mai. La
-                tua scelta resta salvata nel browser per 6 mesi, poi ti viene chiesta di nuovo.
-              </p>
-              <p>
-                Contiamo le statistiche di base per ogni visitatore, qualunque sia la tua scelta
-                sul banner dei cookie: pagine visitate, tempo sulla pagina, velocità delle pagine
-                ed errori. Questo conteggio non usa cookie e non ti identifica.
+                un anno. La tua scelta resta salvata nel browser per 6 mesi, poi ti viene chiesta
+                di nuovo.
               </p>
             </>
           ),
@@ -98,15 +103,56 @@ export default function CookiePage() {
                 Il sito contiene collegamenti a servizi di terze parti, che si aprono solo quando
                 li selezioni:
               </p>
-              <ul className="list-disc pl-6 space-y-1">
-                <li><strong>WhatsApp</strong> — per richiedere informazioni o una prenotazione.</li>
-                <li><strong>Google Maps</strong> — per raggiungere le nostre sedi.</li>
-                <li><strong>Facebook</strong> — la pagina della struttura.</li>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>
+                  <strong>WhatsApp</strong> — per richiedere informazioni o una prenotazione (
+                  <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-natural-accent underline">
+                    informativa privacy
+                  </a>
+                  ).
+                </li>
+                <li>
+                  <strong>Google Maps</strong> — per raggiungere le nostre sedi (
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-natural-accent underline">
+                    informativa privacy
+                  </a>
+                  ).
+                </li>
+                <li>
+                  <strong>Facebook</strong> — la pagina della struttura (
+                  <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-natural-accent underline">
+                    informativa privacy
+                  </a>
+                  ).
+                </li>
               </ul>
               <p>
-                Una volta aperti, questi servizi trattano i dati secondo le proprie informative,
-                disponibili sui rispettivi siti. Studi Medici Toscana non ha controllo diretto
-                su tale trattamento.
+                Una volta aperti, questi servizi trattano i dati secondo le proprie informative.
+                Studi Medici Toscana non ha controllo diretto su tale trattamento.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: 'Titolare e riferimenti',
+          body: (
+            <>
+              <p>
+                Il Titolare del trattamento è <strong>Studi Medici Toscana</strong>, con sede
+                legale in Viale Antonio Gramsci 3, 56125 Pisa (PI), P.IVA 01400870471.
+              </p>
+              <p>
+                Per informazioni sul trattamento dei dati personali e sui tuoi diritti consulta
+                la <Link to="/privacy" className="text-natural-accent underline">Privacy Policy</Link>.
+                Per richieste puoi scrivere a{' '}
+                <a href="mailto:studimedici.giovanna.pisa@gmail.com" className="text-natural-accent underline">
+                  studimedici.giovanna.pisa@gmail.com
+                </a>{' '}
+                (Pisa) o{' '}
+                <a href="mailto:studimedicitoscana.grosseto.19@gmail.com" className="text-natural-accent underline">
+                  studimedicitoscana.grosseto.19@gmail.com
+                </a>{' '}
+                (Grosseto).
               </p>
             </>
           ),
